@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stillhet — Focus Sounds & Safe Sleep Sounds</title>
+    <meta name="description" content="Two apps from Sweden. Mix your own focus sounds with Hush. Give them safe sleep sounds with Drömljud. Launching August 2026.">
+    <meta property="og:title" content="Stillhet — Focus Sounds & Safe Sleep Sounds">
+    <meta property="og:description" content="Mix your own focus sounds. Give them safe sleep sounds. Two apps from Sweden, launching August 2026.">
+    <meta property="og:type" content="website">
+    <style>
+        :root {
+            --bg: #0D0D0F;
+            --surface: #1A1A1E;
+            --accent: #D4943A;
+            --accent-hover: #E5A54B;
+            --text: #F5F5F7;
+            --text-muted: #8E8E93;
+            --baby-bg: #1A1B2E;
+            --baby-accent: #F5C563;
+            --baby-lavender: #B8A9D4;
+            --baby-pink: #E8A0BF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .highlight { color: var(--accent); }
+
+        .hero .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Email signup */
+        .signup-form {
+            display: flex;
+            gap: 8px;
+            max-width: 420px;
+            margin: 0 auto 12px;
+        }
+
+        .signup-form input {
+            flex: 1;
+            padding: 14px 16px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .signup-form input:focus { border-color: var(--accent); }
+        .signup-form input::placeholder { color: var(--text-muted); }
+
+        .signup-form button {
+            padding: 14px 24px;
+            background: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .signup-form button:hover { background: var(--accent-hover); }
+
+        .signup-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .signup-success {
+            display: none;
+            text-align: center;
+            padding: 16px;
+            background: rgba(212, 148, 58, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* App sections */
+        .app-section {
+            padding: 60px 0;
+            border-top: 1px solid #222;
+        }
+
+        .app-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .badge-hush { background: rgba(212, 148, 58, 0.15); color: var(--accent); }
+        .badge-dromljud { background: rgba(245, 197, 99, 0.15); color: var(--baby-accent); }
+
+        .app-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .app-section .tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .app-section p {
+            margin-bottom: 16px;
+            color: #ccc;
+        }
+
+        .features {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            color: #ccc;
+        }
+
+        .features li::before {
+            content: attr(data-icon);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Comparison table */
+        .comparison {
+            padding: 60px 0;
+            border-top: 1px solid #222;
+        }
+
+        .comparison h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .comparison .intro {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #222;
+            font-size: 0.9rem;
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td:first-child { color: #ccc; }
+
+        .check { color: var(--accent); }
+        .cross { color: #666; }
+
+        .comparison .honest-note {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 16px;
+        }
+
+        /* Bottom CTA */
+        .bottom-cta {
+            padding: 60px 0;
+            border-top: 1px solid #222;
+            text-align: center;
+        }
+
+        .bottom-cta h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .bottom-cta p {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer a { color: var(--text-muted); }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .signup-form { flex-direction: column; }
+            .signup-form button { width: 100%; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 8px 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Mix your own <span class="highlight">focus sounds</span>.<br>Give them safe <span class="highlight">sleep sounds</span>.</h1>
+        <p class="subtitle">Two apps from Sweden. Real features, honest pricing, no dark patterns. Launching August 2026.</p>
+
+        <!-- Buttondown email signup form -->
+        <form class="signup-form" action="https://buttondown.email/api/emails/embed-subscribe/stillhet" method="post" target="popupwindow">
+            <input type="email" name="email" placeholder="your@email.com" required>
+            <button type="submit">Notify me →</button>
+        </form>
+        <p class="signup-note">One email when we launch. No spam. Unsubscribe anytime.</p>
+        <!-- Option B: Formspree (replace YOUR_FORM_ID with formspree.io form id) -->
+        <!-- <form class="signup-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <input type="email" name="email" placeholder="your@email.com" required>
+            <button type="submit">Notify me →</button>
+        </form> -->
+    </section>
+
+    <!-- Hush -->
+    <section class="app-section">
+        <span class="app-badge badge-hush">App 1</span>
+        <h2>Hush</h2>
+        <p class="tagline">Your focus mixer.</p>
+        <p>Brown noise. Binaural beats. Nature sounds. A Pomodoro timer. That's it.</p>
+        <p>No AI magic. No algorithm deciding what you hear. You pick the sounds, set the mix, control everything. 60% cheaper than Brain.fm — and no dark patterns when you want to cancel.</p>
+
+        <ul class="features">
+            <li data-icon="🎛️">Mix 3+ sounds simultaneously — you control the blend</li>
+            <li data-icon="🎵">Generative audio — never loops, infinite variation</li>
+            <li data-icon="🔊">5 binaural beat presets (Delta → Gamma)</li>
+            <li data-icon="⏱️">Built-in Pomodoro timer</li>
+            <li data-icon="📱">Lock screen widget — one tap to focus</li>
+            <li data-icon="💰">$6.99/mo or $34.99/yr — 53% cheaper than Brain.fm</li>
+        </ul>
+    </section>
+
+    <!-- Drömljud -->
+    <section class="app-section">
+        <span class="app-badge badge-dromljud">App 2</span>
+        <h2>Drömljud</h2>
+        <p class="tagline">Sleep sounds with real safety features.</p>
+        <p>Most baby sound apps are adult apps with a cute icon. Drömljud has actual child safety features built in.</p>
+
+        <ul class="features">
+            <li data-icon="👶">Age-based volume limiter (Baby 40%, Toddler 50%, Child 60%)</li>
+            <li data-icon="🔒">4-digit PIN child lock</li>
+            <li data-icon="🌙">Night light with breathing animation</li>
+            <li data-icon="⏰">Gentle fade-out timer (no sudden silence)</li>
+            <li data-icon="🎵">White noise, rain, ocean, lullabies — all synthesized</li>
+            <li data-icon="💰">$3.99/mo or $24.99/yr</li>
+        </ul>
+    </section>
+
+    <!-- Comparison: iPhone built-in -->
+    <section class="comparison">
+        <h2>"But my iPhone already has brown noise..."</h2>
+        <p class="intro">Yes! iOS Background Sounds is a great free option. Here's what Hush adds:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>iOS Built-in</th>
+                    <th>Hush</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Brown noise</td><td class="check">✓ 1 option</td><td class="check">✓ generative, never loops</td></tr>
+                <tr><td>Sound mixing</td><td class="cross">✗ one sound only</td><td class="check">✓ layer 3+ sounds</td></tr>
+                <tr><td>Binaural beats</td><td class="cross">✗</td><td class="check">✓ 5 presets</td></tr>
+                <tr><td>Timer</td><td class="check">✓ auto-stop</td><td class="check">✓ Pomodoro + custom</td></tr>
+                <tr><td>EQ</td><td class="check">✓</td><td class="check">✓ 3-band</td></tr>
+                <tr><td>Shortcuts</td><td class="check">✓</td><td>Coming soon</td></tr>
+                <tr><td>Session tracking</td><td class="cross">✗</td><td class="check">✓</td></tr>
+                <tr><td>Cancel anytime</td><td>—</td><td class="check">✓ one tap, Apple manages</td></tr>
+                <tr><td>Price</td><td class="check">Free</td><td>$6.99/mo · $34.99/yr</td></tr>
+            </tbody>
+        </table>
+
+        <p class="honest-note">If the free one works for you — genuinely, use it. But if you want the full toolkit, Hush is here.</p>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="bottom-cta">
+        <h2>Be first to know when we launch.</h2>
+        <p>Join the waitlist. No spam — just one email when the apps hit the App Store.</p>
+
+        <form class="signup-form" action="https://buttondown.email/api/emails/embed-subscribe/stillhet" method="post" target="popupwindow">
+            <input type="email" name="email" placeholder="your@email.com" required>
+            <button type="submit">Notify me →</button>
+        </form>
+        <p class="signup-note">We respect your inbox. Unsubscribe anytime.</p>
+    </section>
+
+</div>
+
+<footer>
+    <div class="container">
+        <p><strong>Stillhet AB</strong> · Stockholm, Sweden</p>
+        <p style="margin-top: 8px;">
+            <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
+        </p>
+        <p style="margin-top: 8px;">Questions? hello@stillhet.app</p>
+    </div>
+</footer>
+
+<!-- SETUP: 1. Go to buttondown.com → create free account (username: STILLHET)
+     2. Replace "STILLHET" in both form actions above with your actual username
+     3. That's it — emails go straight to your Buttondown dashboard
+     Alternative: formspree.io → create form → replace form action URL -->
+
+
+</body>
+</html>
